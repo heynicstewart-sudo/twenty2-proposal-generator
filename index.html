@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>twenty2 collective · proposal generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Spline+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4efe6;
+    --paper: #faf6ee;
+    --ink: #1a1a1a;
+    --ink-soft: #5a5550;
+    --blue: #1a6dff;
+    --blue-soft: #e8efff;
+    --rule: #d9d2c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--cream); color: var(--ink); font-family: 'Spline Sans', sans-serif; font-size: 16px; line-height: 1.5; }
+  body { min-height: 100vh; padding: 48px 24px; }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { margin-bottom: 48px; }
+  .eyebrow { font-family: 'Spline Sans', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 12px; }
+  h1 { font-family: 'Fraunces', serif; font-weight: 500; font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; margin-bottom: 16px; }
+  h1 em { font-style: italic; color: var(--blue); font-weight: 400; }
+  .intro { font-size: 16px; color: var(--ink-soft); max-width: 520px; }
+  form { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 40px; }
+  .field { margin-bottom: 28px; }
+  .field:last-of-type { margin-bottom: 0; }
+  .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 520px) { .field-row { grid-template-columns: 1fr; } }
+  label { display: block; font-family: 'Fraunces', serif; font-size: 18px; font-weight: 500; margin-bottom: 8px; }
+  label .num { color: var(--blue); font-style: italic; margin-right: 6px; }
+  .hint { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; }
+  input, textarea { width: 100%; background: var(--cream); border: 1px solid var(--rule); border-radius: 3px; padding: 12px 14px; font-family: 'Spline Sans', sans-serif; font-size: 15px; color: var(--ink); transition: border-color 0.15s, background 0.15s; }
+  input:focus, textarea:focus { outline: none; border-color: var(--blue); background: #fff; }
+  textarea { resize: vertical; min-height: 140px; line-height: 1.5; }
+  .ballpark-wrap { position: relative; }
+  .ballpark-wrap::before { content: '$'; position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-soft); font-size: 15px; pointer-events: none; }
+  .ballpark-wrap input { padding-left: 28px; }
+  .submit-row { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--rule); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  button { background: var(--blue); color: #fff; border: none; padding: 14px 28px; font-family: 'Spline Sans', sans-serif; font-size: 15px; font-weight: 500; border-radius: 3px; cursor: pointer; transition: background 0.15s; }
+  button:hover:not(:disabled) { background: #0052d4; }
+  button:disabled { background: var(--ink-soft); cursor: not-allowed; }
+  .status { font-size: 14px; color: var(--ink-soft); }
+  .status.success { color: var(--blue); font-style: italic; font-family: 'Fraunces', serif; font-size: 16px; }
+  .status.error { color: #c0392b; }
+  footer { margin-top: 48px; text-align: center; font-size: 12px; color: var(--ink-soft); letter-spacing: 0.08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">twenty2 collective · internal</div>
+      <h1>Proposal <em>generator.</em></h1>
+      <p class="intro">Fill this in during or just after the discovery call. A landscape proposal PDF will be generated and emailed within a couple of minutes.</p>
+    </header>
+
+    <form id="proposalForm">
+      <div class="field-row">
+        <div class="field">
+          <label><span class="num">01</span>First name</label>
+          <input type="text" name="first_name" required>
+        </div>
+        <div class="field">
+          <label><span class="num">02</span>Last name</label>
+          <input type="text" name="last_name" required>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label><span class="num">03</span>Phone</label>
+          <input type="tel" name="phone" required>
+        </div>
+        <div class="field">
+          <label><span class="num">04</span>Email</label>
+          <input type="email" name="email" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label><span class="num">05</span>Company</label>
+        <input type="text" name="company" required>
+      </div>
+
+      <div class="field">
+        <label><span class="num">06</span>What's their problem?</label>
+        <p class="hint">In your own words. The more texture, the better the proposal. Mention the sector, what's stalled, who's affected.</p>
+        <textarea name="problem" required></textarea>
+      </div>
+
+      <div class="field">
+        <label><span class="num">07</span>What's your solution?</label>
+        <p class="hint">The shape of the engagement. Phases, duration, what you'd actually do.</p>
+        <textarea name="solution" required></textarea>
+      </div>
+
+      <div class="field">
+        <label><span class="num">08</span>Ballpark figure</label>
+        <p class="hint">AUD, ex GST. Just a number, no comma or symbol.</p>
+        <div class="ballpark-wrap">
+          <input type="number" name="ballpark" min="1000" step="1000" required>
+        </div>
+      </div>
+
+      <div class="submit-row">
+        <span class="status" id="status"></span>
+        <button type="submit" id="submitBtn">Generate proposal</button>
+      </div>
+    </form>
+
+    <footer>twenty2 collective · perth wa</footer>
+  </div>
+
+<script>
+  const WEBHOOK_URL = 'https://hook.eu1.make.com/awwet5410kgs992ohght2vp77q4ycats';
+  const form = document.getElementById('proposalForm');
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('status');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    status.className = 'status';
+    status.textContent = '';
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error('Webhook returned ' + res.status);
+      status.className = 'status success';
+      status.textContent = 'Sent. Proposal on its way.';
+      form.reset();
+      btn.textContent = 'Generate another';
+    } catch (err) {
+      status.className = 'status error';
+      status.textContent = 'Something went wrong. Try again, or check Make.';
+      btn.textContent = 'Generate proposal';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
